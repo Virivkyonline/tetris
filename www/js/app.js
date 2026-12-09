@@ -3,8 +3,8 @@
 
 (function (R) {
   const $ = (s) => document.querySelector(s);
-  const screens = { menu: $('#menu'), brick: $('#brick'), eggs: $('#eggs'), racer: $('#racer'), octo: $('#octo'), battle: $('#battle'), bubbles: $('#bubbles'), snake: $('#snake') };
-  const ROUTES = { kocky: ['brick', 'blocks'], formulky: ['racer', null], liska: ['eggs', null], chobotnica: ['octo', null], armada: ['battle', null], lopticka: ['brick', 'ball'], bubliny: ['bubbles', null], hadik: ['snake', null] };
+  const screens = { menu: $('#menu'), brick: $('#brick'), eggs: $('#eggs'), racer: $('#racer'), octo: $('#octo'), battle: $('#battle'), bubbles: $('#bubbles'), snake: $('#snake'), mouse: $('#mouse') };
+  const ROUTES = { kocky: ['brick', 'blocks'], formulky: ['racer', null], liska: ['eggs', null], chobotnica: ['octo', null], armada: ['battle', null], lopticka: ['brick', 'ball'], bubliny: ['bubbles', null], hadik: ['snake', null], myska: ['mouse', null] };
 
   let pushedFromMenu = false;
   const app = {
@@ -25,7 +25,8 @@
     octo: R.OctopusGame(screens.octo, app),
     battle: R.BattleGame(screens.battle, app),
     bubbles: R.BubblesGame(screens.bubbles, app),
-    snake: R.SnakeGame(screens.snake, app)
+    snake: R.SnakeGame(screens.snake, app),
+    mouse: R.MouseGame(screens.mouse, app)
   };
   R.devices = devices;
   let current = null;
@@ -139,6 +140,8 @@
         R.drawBubblesPreview(ctx, w, h, previewT);
       } else if (p.kind === 'snake') {
         R.drawSnakePreview(ctx, w, h, previewT);
+      } else if (p.kind === 'mouse') {
+        R.drawMousePreview(ctx, w, h, previewT);
       } else {
         mini.fill(0);
         R.games[p.kind].demo(previewT, mini);

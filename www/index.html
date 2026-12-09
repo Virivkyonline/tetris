@@ -76,6 +76,14 @@
             <span class="cart-hi">Rekord <b data-hi="snake">0</b></span>
           </span>
         </a>
+        <a class="cart cart--mouse" href="#myska" data-route="myska">
+          <span class="cart-window"><canvas data-preview="mouse" aria-hidden="true"></canvas></span>
+          <span class="cart-text">
+            <span class="cart-title">Myška a&nbsp;mačky</span>
+            <span class="cart-desc">Myška v&nbsp;pivnici zbiera omrvinky syra a&nbsp;uteká pred mačkami. Po kúsku syra sa mačky zľaknú a&nbsp;dajú sa chytiť.</span>
+            <span class="cart-hi">Rekord <b data-hi="mouse">0</b></span>
+          </span>
+        </a>
         <a class="cart cart--bubbles" href="#bubliny" data-route="bubliny">
           <span class="cart-window"><canvas data-preview="bubbles" aria-hidden="true"></canvas></span>
           <span class="cart-text">
@@ -118,6 +126,8 @@
           <dd>◄ ► posúva pálku, ROTATE alebo ▲ vypustí loptičku. Rozbi všetky tehličky; LEVEL vyberá tvar steny. Tri loptičky, zostávajúce vidíš v okienku NEXT.</dd>
           <dt>Hadík</dt>
           <dd>Klávesy 2 a&nbsp;8 hore a&nbsp;dole, 4 a&nbsp;6 doľava a&nbsp;doprava (alebo potiahni prstom po displeji), OK pozastaví. V&nbsp;menu na displeji si vyberieš rýchlosť a&nbsp;bludisko. Každých päť bodiek sa na chvíľu objaví bonus; had nesmie naraziť do seba ani do steny.</dd>
+          <dt>Myška a mačky</dt>
+          <dd>Potiahni prstom po bludisku alebo použi šípky dole. Myška zbiera omrvinky; kúsok syra v&nbsp;rohu na chvíľu vystraší mačky a&nbsp;vtedy ich môžeš chytiť (200, 400, 800 bodov). Keď mačky začnú blikať, strach im prechádza. Tunelom v&nbsp;strede sa dá prebehnúť na druhú stranu.</dd>
           <dt>Ľadové bubliny</dt>
           <dd>Polož prst na plochu, mier a&nbsp;pusti – bublina vyletí. Odráža sa od stien. Tri a&nbsp;viac rovnakých farieb praskne, bubliny, ktoré nič nedrží, spadnú. Po niekoľkých výstreloch sa strop spustí o&nbsp;rad; keď bubliny prekročia červenú čiaru, zamrznú a&nbsp;je koniec.</dd>
           <dt>Armáda</dt>
@@ -320,6 +330,34 @@
       </div>
     </div>
   </section>
+
+  <!-- ============================================================ MYŠKA A MAČKY -->
+  <section id="mouse" class="screen" hidden aria-label="Myška a mačky">
+    <canvas class="bt-canvas" role="img" aria-label="Bludisko s myškou a mačkami"></canvas>
+    <div class="bt-hud">
+      <button type="button" class="bt-chip" data-act="menu">‹ Menu</button>
+      <span class="bt-level"><span data-mz="level">Úroveň 1</span> · <span data-mz="score">0</span></span>
+      <button type="button" class="bt-chip" data-act="sound" aria-pressed="true">Zvuk zap.</button>
+    </div>
+    <div class="mz-pad" aria-label="Smer">
+      <button type="button" class="mz-key mz-key--up" data-dir="up" aria-label="Hore"><i></i></button>
+      <button type="button" class="mz-key mz-key--left" data-dir="left" aria-label="Doľava"><i></i></button>
+      <button type="button" class="mz-key mz-key--right" data-dir="right" aria-label="Doprava"><i></i></button>
+      <button type="button" class="mz-key mz-key--down" data-dir="down" aria-label="Dole"><i></i></button>
+    </div>
+    <div class="bt-panel" data-panel="start">
+      <p class="bt-kicker">Pivnica plná syra</p>
+      <h2 class="bt-title">Myška a mačky</h2>
+      <p class="bt-text">Zjedz všetky omrvinky. Kúsok syra v&nbsp;rohu vystraší mačky, vtedy ich môžeš chytiť.</p>
+      <button type="button" class="bt-go" data-act="play">Hrať</button>
+    </div>
+    <div class="bt-panel" data-panel="lose" hidden>
+      <p class="bt-kicker">Mačky boli rýchlejšie</p>
+      <h2 class="bt-title">Koniec hry</h2>
+      <p class="bt-text">Skóre <b data-mz="losescore">0</b></p>
+      <button type="button" class="bt-go" data-act="retry">Hrať znova</button>
+    </div>
+  </section>
 </div>
 
 <script src="js/core.js"></script>
@@ -335,6 +373,7 @@
 <script src="js/game-battle.js"></script>
 <script src="js/game-bubbles.js"></script>
 <script src="js/game-snake.js"></script>
+<script src="js/game-mouse.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

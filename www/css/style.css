@@ -80,6 +80,13 @@
   --phone-key-print: #1e2838;
   --phone-accent: #2f6fe8;
 
+  /* Myška a mačky */
+  --mz-floor: #17110f;
+  --mz-wood: #3b2a22;
+  --mz-edge: #d89a58;
+  --mz-key: #4a352b;
+  --mz-key-hi: #6d5142;
+
   /* Ľadové bubliny */
   --ice: #bfe6fb;
   --ice-dk: #6fa9cf;
@@ -759,6 +766,48 @@ button { font: inherit; color: inherit; }
 .pkey--num small { font: 600 9px/1 var(--font-body); letter-spacing: 0.08em; }
 .pkey--dir b { color: var(--phone-accent); }
 
+/* ================================================================ MYŠKA A MAČKY */
+.cart--mouse { --plastic: var(--mz-wood); --plastic-dk: var(--mz-floor); --print: var(--fg); }
+.cart--mouse .cart-window { background: var(--mz-floor); border-radius: 8px; box-shadow: inset 0 0 0 2px var(--mz-edge); }
+#mouse { padding: 0; background: var(--mz-floor); overflow: hidden; }
+#mouse, #mouse * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.mz-pad {
+  --mk: clamp(54px, min(17vw, 9vh), 76px);
+  position: absolute;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, var(--mk));
+  grid-template-rows: repeat(3, calc(var(--mk) * 0.8));
+  grid-template-areas: ". up ." "left . right" ". down .";
+  place-items: center;
+}
+.mz-key {
+  position: relative;
+  width: calc(var(--mk) * 0.92);
+  height: calc(var(--mk) * 0.92);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--mz-key-hi), var(--mz-key) 70%);
+  box-shadow: 0 4px 0 var(--drop), inset 0 0 0 2px var(--mz-edge);
+  touch-action: none;
+  cursor: pointer;
+}
+.mz-key i {
+  position: absolute; left: 50%; top: 50%;
+  border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 13px solid var(--mz-edge);
+  transform: translate(-50%, -60%);
+}
+.mz-key--up { grid-area: up; }
+.mz-key--left { grid-area: left; }
+.mz-key--right { grid-area: right; }
+.mz-key--down { grid-area: down; }
+.mz-key--down i { transform: translate(-50%, -40%) rotate(180deg); }
+.mz-key--left i { transform: translate(-60%, -50%) rotate(-90deg); }
+.mz-key--right i { transform: translate(-40%, -50%) rotate(90deg); }
+.mz-key.is-down { transform: translateY(3px); box-shadow: 0 1px 0 var(--drop), inset 0 0 0 2px var(--mz-edge); }
+
 /* ================================================================ NA ŠÍRKU */
 @media (orientation: landscape) and (max-height: 620px) {
   #menu { padding-block: 18px 24px; }
@@ -838,6 +887,17 @@ button { font: inherit; color: inherit; }
   .phone-screen { grid-area: screen; aspect-ratio: auto; }
   .phone-nav { grid-area: nav; }
   .phone-pad { grid-area: pad; grid-template-columns: repeat(3, calc(var(--pk) * 1.5)); gap: 6px 10px; }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .mz-pad {
+    --mk: clamp(46px, 15vh, 70px);
+    left: auto;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-40%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

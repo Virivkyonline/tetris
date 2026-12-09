@@ -15,6 +15,7 @@
 **Líška a vajíčka** | LCD hra s hodinami | líška chytá do košíka vajíčka zo štyroch žľabov |
 | **Chobotnica** | LCD hra s hodinami (zelený rám) | potápač nosí perly z truhlice na loďku a uhýba chápadlám |
 | **Hadík** | starý mobil s klávesnicou | had na zelenkavom displeji žerie bodky a rastie |
+| **Myška a mačky** | farebná hra na celú obrazovku | bludisko v pivnici, myška zbiera omrvinky syra a uteká pred mačkami |
 | **Loptička** | kocková konzola (hra C) | pálka, loptička z jednej kocky a tehličky |
 | **Ľadové bubliny** | farebná hra na celú obrazovku | strieľanie bublín, tri rovnaké prasknú, strop sa spúšťa |
 | **Armáda** | farebná hra na celú obrazovku | modrá armáda beží po moste cez brány (+, −, ×, ÷), strieľa do sudov a bije sa s červenými hordami |
@@ -57,6 +58,12 @@ melódie aj pravidlá sú vlastné, hry sú *v štýle* starých vreckoviek, nie
 - Klávesy 2/8 hore a dole, 4/6 doľava a doprava (alebo potiahnutie prstom po displeji), OK = pauza.
 - V menu na displeji: NOVA HRA, RYCHLOST 1–9, bludisko (BEZ STIEN – had prejde okrajom na druhú stranu, STENY, BLUDISKO).
 - Každých päť bodiek sa na chvíľu objaví bonus s odpočtom; čím skôr ho had zje, tým viac bodov.
+
+**Myška a mačky**
+
+- Potiahnutie prstom po bludisku alebo veľké šípky dole (na šírku vpravo) menia smer.
+- Kúsok syra v rohu na chvíľu vystraší mačky – vtedy sa dajú chytiť (200, 400, 800 bodov). Keď blikajú, strach im prechádza.
+- Tunel v strede vedie na druhú stranu. Tri životy, každá ďalšia úroveň je rýchlejšia.
 
 **Loptička (hra C na kockovej konzole)**
 
@@ -125,6 +132,7 @@ www/
   js/game-ball.js      Loptička (hra C na konzole)
   js/game-bubbles.js   Ľadové bubliny
   js/game-snake.js     Hadík (displej 84×48 bodov)
+  js/game-mouse.js     Myška a mačky (bludisko)
   js/app.js            menu, navigácia, hlavná slučka
   sw.js, manifest.webmanifest, icons/, fonts/
 android/               Capacitor projekt (Android)
