@@ -68,6 +68,18 @@
   --bt-glass: rgba(12, 28, 48, 0.72);
   --bt-gold: #ffd84a;
 
+  /* Hadík – starý mobil */
+  --phone: #2d3b52;
+  --phone-hi: #4b5d7a;
+  --phone-dk: #1e2838;
+  --phone-edge: #121a26;
+  --phone-print: #c9d3e3;
+  --phone-bezel: #0f151e;
+  --phone-key: #dde1e7;
+  --phone-key-dk: #98a1ad;
+  --phone-key-print: #1e2838;
+  --phone-accent: #2f6fe8;
+
   /* Ľadové bubliny */
   --ice: #bfe6fb;
   --ice-dk: #6fa9cf;
@@ -685,6 +697,68 @@ button { font: inherit; color: inherit; }
 }
 .bt-go:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--bt-blue-dk); }
 
+/* ================================================================ HADÍK */
+.cart--snake { --plastic: var(--phone); --plastic-dk: var(--phone-edge); --print: var(--phone-print); }
+.cart--snake .cart-window { background: var(--phone-bezel); border-radius: 10px; }
+#snake { display: flex; padding-block: 10px 12px; }
+#snake, #snake * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.phone {
+  --pk: clamp(42px, min(13vw, 7.4vh), 62px);
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 24px 22px;
+  color: var(--phone-print);
+  background: linear-gradient(160deg, var(--phone-hi), var(--phone) 38%, var(--phone-dk));
+  border-radius: 40px 40px 60px 60px;
+  box-shadow: inset 0 2px 0 var(--gloss-soft), 0 7px 0 var(--phone-edge), 0 18px 30px var(--drop);
+}
+.phone-top { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.phone-ear { width: 64px; height: 6px; border-radius: 3px; background: var(--phone-edge); box-shadow: inset 0 1px 2px var(--drop); }
+.phone-brand { font: 700 12px/1 var(--font-display); letter-spacing: 0.35em; padding-left: 0.35em; }
+.phone-screen {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  aspect-ratio: 92 / 58;
+  padding: 10px;
+  border-radius: 16px 16px 22px 22px;
+  background: var(--phone-bezel);
+  box-shadow: inset 0 3px 8px var(--drop);
+}
+.phone-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+.pkey {
+  min-height: var(--pk);
+  border-radius: 14px;
+  color: var(--phone-key-print);
+  background: linear-gradient(180deg, var(--phone-key), var(--phone-key-dk));
+  box-shadow: 0 3px 0 var(--phone-edge), inset 0 1px 0 var(--gloss);
+  transition: transform 0.05s;
+}
+.pkey.is-down { transform: translateY(2px); box-shadow: 0 1px 0 var(--phone-edge), inset 0 1px 0 var(--gloss); }
+.pkey--soft { font: 700 13px/1 var(--font-body); min-height: calc(var(--pk) * 0.72); border-radius: 999px; }
+.pkey--ok {
+  width: calc(var(--pk) * 1.5);
+  min-height: calc(var(--pk) * 0.95);
+  border-radius: 50%;
+  font: 800 16px/1 var(--font-body);
+}
+.phone-pad {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+  align-content: center;
+}
+.pkey--num { display: grid; justify-items: center; align-content: center; gap: 2px; border-radius: 16px 16px 20px 20px; }
+.pkey--num b { font: 700 21px/1 var(--font-body); }
+.pkey--num small { font: 600 9px/1 var(--font-body); letter-spacing: 0.08em; }
+.pkey--dir b { color: var(--phone-accent); }
+
 /* ================================================================ NA ŠÍRKU */
 @media (orientation: landscape) and (max-height: 620px) {
   #menu { padding-block: 18px 24px; }
@@ -748,6 +822,24 @@ button { font: inherit; color: inherit; }
   .gw--octo .gw-side { gap: 6px; }
 }
 
+@media (orientation: landscape) and (max-height: 620px) {
+  .phone {
+    --pk: clamp(32px, 11vh, 50px);
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "top pad" "screen pad" "nav pad";
+    gap: 8px 22px;
+    padding: 10px 22px 14px;
+    border-radius: 36px;
+  }
+  .phone-top { grid-area: top; flex-direction: row; justify-content: center; }
+  .phone-screen { grid-area: screen; aspect-ratio: auto; }
+  .phone-nav { grid-area: nav; }
+  .phone-pad { grid-area: pad; grid-template-columns: repeat(3, calc(var(--pk) * 1.5)); gap: 6px 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cart, .dbtn, .bigbtn, .gwbtn, .f1-tri { transition: none; }
+  .cart, .dbtn, .bigbtn, .gwbtn, .f1-tri, .pkey { transition: none; }
 }

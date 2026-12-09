@@ -1,5 +1,5 @@
 /* Retro Hry – service worker: všetko uložené v telefóne, hry fungujú aj bez internetu. */
-const CACHE = 'retrohry-v5';
+const CACHE = 'retrohry-v6';
 const FILES = [
   './',
   'index.html',
@@ -17,6 +17,7 @@ const FILES = [
   'js/game-octopus.js',
   'js/game-battle.js',
   'js/game-bubbles.js',
+  'js/game-snake.js',
   'js/app.js',
   'fonts/silkscreen-latin-400-normal.woff2',
   'fonts/silkscreen-latin-ext-400-normal.woff2',
