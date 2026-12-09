@@ -8,14 +8,22 @@
 
   let pushedFromMenu = false;
   const app = {
+    // Menu sa ukáže hneď, nečaká na históriu prehliadača (v niektorých oknách
+    // sa "späť" nevykoná hneď alebo vôbec). História sa upraví až potom.
     goMenu() {
-      if (pushedFromMenu) {
-        pushedFromMenu = false;
+      const viaBack = pushedFromMenu && inNativeShell();
+      pushedFromMenu = false;
+      showMenu();
+      if (viaBack) {
+        // v Android apke: aby systémové Späť z menu hneď zavrelo apku
         try { history.back(); return; } catch (e) { /* nič */ }
       }
-      setHash('');
+      clearHash();
     }
   };
+  function inNativeShell() {
+    return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  }
 
   const brick = R.BrickConsole(screens.brick, app);
   const devices = {
@@ -31,15 +39,17 @@
   R.devices = devices;
   let current = null;
 
-  function setHash(h) {
-    try {
-      if (h) location.hash = h;
-      else if (location.hash) {
-        // späť do menu bez prázdneho "#" v adrese, ak sa dá
-        try { history.replaceState(null, '', location.pathname + location.search); route(); }
-        catch (e) { location.hash = ''; }
-      }
-    } catch (e) { route(); }
+  function clearHash() {
+    if (!location.hash) return;
+    try { history.replaceState(null, '', location.pathname + location.search); }
+    catch (e) { /* adresa ostane, menu je už zobrazené */ }
+  }
+
+  function showMenu() {
+    if (current) { current.leave(); current = null; }
+    show('menu');
+    refreshMenu();
+    wake(false);
   }
 
   function show(name) {
@@ -49,14 +59,12 @@
   function route() {
     const h = (location.hash || '').replace(/^#/, '');
     const r = ROUTES[h];
-    if (current) { current.leave(); current = null; }
     if (!r) {
       pushedFromMenu = false;
-      show('menu');
-      refreshMenu();
-      wake(false);
+      showMenu();
       return;
     }
+    if (current) { current.leave(); current = null; }
     show(r[0]);
     current = devices[r[0]];
     current.enter(r[1]);
@@ -69,7 +77,9 @@
       e.preventDefault();
       R.sound.unlock();
       pushedFromMenu = true;
-      location.hash = a.dataset.route;
+      // ak adresa už má túto hru (napr. po návrate do menu bez histórie), otvor ju priamo
+      if (location.hash === '#' + a.dataset.route) route();
+      else location.hash = a.dataset.route;
     });
   });
 
@@ -107,8 +117,7 @@
   });
   const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const inNativeShell = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  if (isIOS && !standalone && !inNativeShell && window.top === window) $('#ios-hint').hidden = false;
+  if (isIOS && !standalone && !inNativeShell() && window.top === window) $('#ios-hint').hidden = false;
 
   // ---------------------------------------------------------------- náhľady v menu
   const previews = Array.from(document.querySelectorAll('[data-preview]')).map((c) => ({ c, ctx: c.getContext('2d'), kind: c.dataset.preview }));
@@ -200,7 +209,7 @@
   document.addEventListener('dblclick', (e) => { if (current) e.preventDefault(); }, { passive: false });
 
   // offline podpora (len na webe; v Android apke netreba)
-  if (!window.RETRO_EMBED && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !inNativeShell) {
+  if (!window.RETRO_EMBED && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !inNativeShell()) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').catch(() => { /* napr. v náhľade bez SW */ });
     });
